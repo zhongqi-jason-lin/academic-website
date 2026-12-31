@@ -1,7 +1,9 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.gif">
-    <img src=".github/readme/hero-light.gif" width="880" alt="A notebook page loading: a blue margin rule drops, a taped photo, a name and a tagline rise into place, the research cards appear and their small drawings start to move">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset=".github/readme/page-dark.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/page-light.webp">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.webp">
+    <img src=".github/readme/hero-light.webp" width="880" alt="A researcher's homepage on graph paper: a taped photo, a name, and cards with small moving drawings. A card opens beside its drawing, a phrase lights the planet it speaks of, and further down each paper's drawing takes its colors under the pointer while a plant grows in the margin">
   </picture>
 </p>
 
@@ -9,53 +11,71 @@
 
 <p align="center">
   <b>A hand-drawn homepage for researchers.</b><br>
-  One HTML file&nbsp;·&nbsp;no build step&nbsp;·&nbsp;free to host&nbsp;·&nbsp;nothing that tracks your visitors
+  Any field&nbsp;·&nbsp;no build step&nbsp;·&nbsp;free to host&nbsp;·&nbsp;nothing that tracks your visitors
 </p>
 
 <p align="center">
-  <a href="https://zhongqilin.org"><b>See it live</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#set-up-in-three-steps"><b>Set up in three steps</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#make-it-yours">Make it yours</a>
+  <a href="https://zhongqilin.org"><b>See one in use</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#put-yours-online-in-three-steps"><b>Put yours online in three steps</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#make-it-yours">Make it yours</a>
 </p>
 
 <br>
 
-## Why it's nice
+## What you get
 
-- **It feels made by hand.** Graph paper, a taped snapshot, ink dividers, and small drawings that quietly move.
-- **Your work, one click deep.** Each project and paper is a card. Open one and its story unfolds right beside it.
-- **Fast and private.** About 400 KB, no framework, no cookies, not a single request to anyone else's server.
-- **Yours to edit.** Everything is plain HTML in one file. Nothing to install, nothing to learn.
+- **It feels made by hand.** Graph paper, a taped photo and soft drawings, with a cat asleep on your books and a plant that grows as the reader scrolls.
+- **Your work is one click deep.** Every project and paper is a card. It opens in place, and the rest of the page stays where it was.
+- **Your words point at your figures.** Underline a phrase in a description and it lights the part of the drawing it speaks of.
+- **You only edit words.** Your text is in one short HTML file. To add a paper, copy a card.
 
-## See it in action
+## Eight drawings to start from
+
+Each card comes with a drawing from a different field, in light and dark. Keep one, draw your own, or use a photo or a figure.
 
 <p align="center">
-  <img src=".github/readme/cards.gif" width="880" alt="Clicking a research card: its details slide out to the right while the other cards fold into narrow spines; then a paper card does the same">
-  <br>
-  <sub><b>Cards that unfold.</b> Open a card and its details slide out sideways while its neighbours fold into spines. Papers sit three to a row and unfold inside their own row, so nothing below them moves. Every card has its own link (<code>…/#method</code>, <code>…/#pub2</code>) that opens it.</sub>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/drawings-dark.webp">
+    <img src=".github/readme/drawings-light.webp" width="880" alt="Eight drawings on cards: a ringed planet for astronomy, a prism for physics, notes that become a figure for data, two neurons for neuroscience, mountains for ecology, a flask and a molecule for chemistry, a whale under a research ship for oceanography, and a mended vase for archaeology">
+  </picture>
 </p>
+
+On your page the papers' drawings rest in gray. They take their colors and start to move when a reader touches the card.
+
+## Pick your ink
+
+One word at the top of `index.html` colors the links, the rules and the graph paper: `<html data-accent="plum">`.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/inks-dark.webp">
+    <img src=".github/readme/inks-light.webp" width="880" alt="The five inks: blue, green, plum, brick and ochre">
+  </picture>
+</p>
+
+## Good on every screen
 
 <table>
   <tr>
-    <td width="40%" align="center" valign="top">
-      <img src=".github/readme/phone.gif" width="300" alt="On a phone: tapping a card opens its details in a drawer right under it, then the theme switch turns the page dark and back">
+    <td width="38%" align="center" valign="top">
+      <img src=".github/readme/phone.webp" width="280" alt="On a phone, a tapped card opens its details in a drawer right under it. The theme switch then turns the page dark and back">
     </td>
     <td valign="top">
-      <h3>Made for phones</h3>
-      <p>On a small screen the details open in a drawer under the card, and the layout follows the space it really has, from a 320&nbsp;px phone to a 4K monitor. Resize a window and it glides from one layout to the next instead of jumping.</p>
+      <h3>Made for phones too</h3>
+      <p>On a small screen the details open in a drawer under the card. The layout follows the window from a 320&nbsp;px phone to a 4K monitor and always stays centered.</p>
       <h3>Light and dark</h3>
-      <p>It follows the reader's system setting. The switch, always in the window's corner, flips it with a soft cross-fade. Printed, the page is always light.</p>
-      <img src=".github/readme/theme.gif" width="440" alt="The theme switch: the page cross-fades from light to dark and back">
+      <p>The page follows the reader's system. The switch in the corner changes it with a small eclipse.</p>
+      <img src=".github/readme/theme.webp" width="440" alt="The theme switch: the moon crosses the sun inside the button while the page turns dark, and back">
       <h3>Kind to every reader</h3>
-      <p>Keyboard and screen-reader friendly, with focus you can always see. It holds up under zoom, larger text, wider text spacing, forced colours and "Increase contrast", and every card's details are there even without JavaScript. All motion stops for anyone who asks their system for less.</p>
+      <p>It works by keyboard and with a screen reader, in high contrast, with larger text and on paper. Without JavaScript every detail is still there, and all motion stops for anyone who asks their system for less.</p>
     </td>
   </tr>
 </table>
 
-## By the numbers
+## Light on every visit
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/numbers-dark.png">
-    <img src=".github/readme/numbers-light.png" width="880" alt="A first visit downloads 415 KB in 6 files, with 0 third-party requests and 13 KB of script. The median desktop home page in 2025 is 2,862 KB with 697 KB of JavaScript. Lighthouse on desktop: 100 for performance, accessibility, best practices and SEO.">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/numbers-dark.webp">
+    <img src=".github/readme/numbers-light.webp" width="880" alt="A first visit downloads 313 KB in 10 files, with 0 third-party requests and 23 KB of script. The median desktop home page in 2025 is 2,862 KB with 697 KB of JavaScript. Lighthouse on desktop: 100 for performance, accessibility, best practices and SEO.">
   </picture>
 </p>
 
@@ -65,9 +85,9 @@
 
 | | This template | Median desktop home page, 2025 |
 |---|---:|---:|
-| Everything a first visit downloads | 415 KB | 2,862 KB |
-| JavaScript | 13 KB | 697 KB |
-| Files | 6, all from your own site | |
+| Everything a first visit downloads | 313 KB | 2,862 KB |
+| JavaScript | 23 KB | 697 KB |
+| Files | 10, all from your own site | |
 | Third-party requests | 0 | |
 
 Lighthouse 12 (desktop): Performance 100 · Accessibility 100 · Best practices 100 · SEO 100.
@@ -75,64 +95,57 @@ Lighthouse 12 (desktop): Performance 100 · Accessibility 100 · Best practices 
 Measured on a first visit, with HTML, CSS and script gzip-compressed and fonts and images as stored. The median comes from the [HTTP Archive Web Almanac 2025, Page Weight](https://almanac.httparchive.org/en/2025/page-weight).
 </details>
 
-## How it works
+## Put yours online in three steps
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/how-dark.png">
-    <img src=".github/readme/how-light.png" width="880" alt="You edit index.html and push it; any static host serves it, one HTML file with its fonts and paper; a visitor opens it on any device. No build step, no framework, no cookies, no third-party requests.">
-  </picture>
-</p>
+1. **Get your copy.** Click **Fork** at the top of this page. For the address `https://<you>.github.io`, name it `<you>.github.io`.
+2. **Write your page.** Open `index.html`. Numbered notes from 1 to 6 lead you from top to bottom, and everything to replace says `Jane`, `Example` or `your-`. Change the same words in `404.html`.
+3. **Publish it.** In your copy, open **Settings → Pages** and choose **Deploy from a branch → `main` → `/ (root)`**. It is live about a minute later.
 
-## Set up in three steps
-
-1. **Get your copy.** Click **Use this template** (or **Fork**) at the top of this page.
-2. **Make it yours.** Open `index.html` (and `404.html`, the page for a missing address) and replace the placeholders: search for `Jane`, `Example` and `your-`. Swap in your photo, links, projects and papers ([what goes where](#make-it-yours)).
-3. **Put it online.** In your copy, open **Settings → Pages** and choose **Deploy from a branch → `main` → `/ (root)`**. About a minute later it's live at `https://<you>.github.io/<repo>/`.
-
-That's all. For your own domain, see [Cloudflare](#optional-your-own-domain-on-cloudflare).
-
-To preview on your computer first, run `python3 -m http.server` in the folder and open <http://localhost:8000>.
+To look at it on your computer first, run `python3 -m http.server` in the folder and open <http://localhost:8000>.
 
 ## Make it yours
 
-Everything lives in **`index.html`**, in plain HTML.
-
-| What | Where |
+| What | Where in `index.html` |
 |---|---|
-| **Name, tagline, photo** | `<h1 data-name>` (text inside `<i>` turns blue), `<p data-tagline>`, and `<img data-photo>`. Put your square photo in `assets/` and point `src` at it. |
-| **Links** | `<nav data-icons>` at the top: Email, Scholar, LinkedIn, GitHub and CV. Put your CV at `assets/your-cv.pdf`. |
-| **Research cards** | `<ul data-shelf="now">`. Each `<li data-item>` is one card: a drawing, a kind label and a title, plus a question and a short paragraph in its details. A card's link is its kind label: the Method card opens at `#method`. |
-| **Papers** | `<ul data-shelf="pub">`. Each card has a short title, journal and year, and in its details the full title, authors (wrap your name in `<b>`), a summary and a link. A paper's link is its `data-k`: `#pub1`. For a long journal name, write the full name in `<span data-jl>` and a short form in `<span data-js>` (as the last two placeholders do); a folded card shows the short form when the full name doesn't fit. |
-| **Footer** | `<span data-updated>`: the "Last updated" date (its `datetime` and its text), and `<span data-copy>`: your name. |
-| **Search and sharing** | `<head>`: title, description, the `og:*` / `twitter:*` tags and the JSON-LD block. Replace `assets/og-card.jpg` (the link preview: 1200×630, best saved at 2x, 2400×1260, and kept under about 600 KB), `favicon.ico`, `assets/favicon-192.png`, `robots.txt` and `sitemap.xml`. |
+| **Name, photo, tagline** | Note 3. The part of your name inside `<i>` takes the ink. Put a square photo in `assets/`. |
+| **Links and CV** | Note 2. Put the PDF in `assets/` and give its name. |
+| **Research cards** | Note 4. Two or three cards with a kind, a short title, a question and a few sentences. |
+| **Papers** | Note 5. Any number of cards, three to a row. When two or four are left over they share wider rows. |
+| **Search and link previews** | Note 1. Replace `assets/og-card.jpg` (2400×1260, under about 600 KB), `favicon.ico` and `assets/favicon-192.png`, and put your address in `robots.txt` and `sitemap.xml`. |
+| **Ink** | `data-accent` on the `<html>` line, here and in `404.html`. |
 
-Titles and headings keep their last two words together with `&nbsp;` (`central&nbsp;question`), so none ends on a lone word; do the same in yours.
+### Add a card or a section
+
+Copy a whole `<li data-item>` … `</li>` and change its words. The rows, the folded cards, the buttons and the links follow by themselves. For a new section, such as Teaching or Software, copy a whole `<section data-sec>` with the divider above it and give its heading a new `id`.
+
+Every card has an address of its own. A paper's is its `data-k`, as in `your-domain.example/#newest`. A research card's is its kind, as in `your-domain.example/#method`.
+
+### Use your own picture
+
+Put an `<img src="assets/my-figure.webp" alt="">` or your own `<svg viewBox="0 0 360 225">` where the card's drawing is. A picture of 720×450 or more, cropped to 16:10, fills the card.
 
 <details>
-<summary>Adding or removing cards</summary>
+<summary>Draw with the page's colors and motion</summary>
 <br>
 
-The rows are sized for 3 research cards and 5 papers (three to a row, then two wider ones). Six papers work too: they make two rows of three. To change the count:
-
-1. Copy or delete a whole `<li data-item>` block.
-2. Give a new card a unique `data-k` and matching ids (`zl8p-f-<k>`, `zl8p-t-<k>`, `zl8p-d-<k>`).
-3. Add the key to the `SHELVES` list in the script at the bottom.
-4. Add a `view-transition-name` line for it next to the others (search for `zl-f-now1`).
-
-With four or seven papers, one paper sits alone in its row on wide screens, which the layout isn't designed for. A different number of research cards also means adjusting `--n`, `--face` and the 956 px breakpoint in the CSS.
+- **Colors.** `assets/notebook.css` starts with every color as a pair, `light-dark(on the light page, on the dark page)`. Use one in a drawing with `style="fill:var(--d-planet)"` and it changes with the theme.
+- **Motion.** Give a part `data-anim` and a CSS animation of its `opacity` or `transform`. It moves while its card is touched, stops when it is out of view, and stays still for readers who ask for less motion. Its first frame is the still picture, so make that one complete.
+- **Lit words.** Mark a part of the drawing with `data-part="ring"` and the words with `<span data-lk="ring">`.
+- **Folded cards.** A folded card shows a slice of its drawing. `data-cut="x y width height"` on the `<svg>` picks the slice.
+- **Wide cards.** In a row of two a drawing has room on both sides. Whatever you draw past the 360 units shows there.
 </details>
 
 <details>
-<summary>Drawings</summary>
+<summary>A long journal name, or a page without the cat</summary>
 <br>
 
-Each card's drawing is an inline SVG with a 360×225 viewBox. The placeholders use the page's ink palette through CSS variables (`--sk-ink`, `--sk-ink-soft`, `--sk-paper`, `--sk-sage`, `--sk-gold`, `--sk-sky`, `--sk-clay`, `--sk-rose`, `--sk-accent`), so a drawing that uses them switches with light and dark by itself. Write stroke widths as `calc(1.7px * var(--ink-k, 1))`, as the placeholders do, and the lines keep their weight on smaller cards. Any part with a `data-anim` attribute and a CSS animation keeps moving; it pauses under reduced motion, while its card is folded or scrolled out of view, while the window is being resized, and during the load intro.
+- Give a long journal name a short form with `<i data-short="Conf. Proc.">Conference Proceedings</i>`. The folded card shows it when the full name doesn't fit.
+- The cat, the plant, the paper plane and the row of books are one element each: `data-cat`, `data-plant`, `data-plane` and `data-floor`. Delete an element and it is gone.
 </details>
 
-## Optional: your own domain on Cloudflare
+## Optional: your own domain
 
-GitHub Pages is enough to publish, and it takes a custom domain too (**Settings → Pages → Custom domain**). Cloudflare is the other option: a small Worker (`worker/index.js`) serves the same files with security headers and sends `www` to your bare domain.
+GitHub Pages takes a custom domain under **Settings → Pages → Custom domain**. Cloudflare is the other way: a small Worker (`worker/index.js`) serves the same files with security headers and sends `www` to your bare domain.
 
 <details>
 <summary>Cloudflare setup</summary>
@@ -140,8 +153,7 @@ GitHub Pages is enough to publish, and it takes a custom domain too (**Settings 
 
 1. **Connect the repository** (**Workers & Pages → Create → Connect to Git**). Each push to `main` then deploys.
 2. **Add your domain** under **Workers & Pages → your project → Settings → Domains & Routes**. If you serve both `example.com` and `www.example.com`, set `APEX_HOST` at the top of `worker/index.js` to `example.com`, and `www` will redirect to it.
-3. **Missing addresses** get `404.html`, the notebook-paper "page not found", with a 404 status (`not_found_handling` in `wrangler.jsonc`). GitHub Pages serves it by itself.
-4. **Optional: Google Search Console.** Uncomment the `google-site-verification` tag in `index.html`, paste your token, and submit `sitemap.xml`.
+3. **Missing addresses** get `404.html` with a 404 status (`not_found_handling` in `wrangler.jsonc`). GitHub Pages serves it by itself.
 
 To run it locally with the Worker: `npx wrangler dev`.
 </details>
@@ -150,7 +162,7 @@ To run it locally with the Worker: `npx wrangler dev`.
 <summary>Privacy</summary>
 <br>
 
-- **Nothing is tracked.** No cookies, no analytics, no visit or download counts.
+- **Nothing is tracked.** There are no cookies, no analytics, and no visit or download counts.
 - **The page calls no one else.** The fonts are self-hosted, and there are no CDNs or third-party scripts.
 - **The Worker keeps nothing.** It adds headers and the `www` redirect, and stores no data.
 </details>
@@ -161,19 +173,21 @@ To run it locally with the Worker: `npx wrangler dev`.
 
 ```
 .
-├── index.html          the whole page: content, styles and a small script
-├── 404.html            the "page not found" page, on the same paper
+├── index.html           your words and the drawings, with notes 1 to 6
+├── 404.html             the page for a missing address
 ├── assets/
-│   ├── headshot.svg    placeholder photo (replace)
-│   ├── og-card.jpg     link-preview card, 2400×1260 (replace)
-│   ├── favicon-192.png site icon (replace)
-│   ├── tex-*.webp      the paper's grain
-│   └── fonts/          Newsreader and EB Garamond, self-hosted (SIL Open Font License)
+│   ├── notebook.css     the look; the colors are the first thing in it
+│   ├── notebook.js      how the cards open, the theme, the page art
+│   ├── headshot.svg     placeholder portrait (replace)
+│   ├── og-card.jpg      link-preview picture, 2400×1260 (replace)
+│   ├── favicon-192.png  site icon (replace)
+│   ├── tex-*.webp       the paper's grain
+│   └── fonts/           Newsreader and EB Garamond, self-hosted
 ├── favicon.ico
 ├── robots.txt, sitemap.xml
-├── worker/index.js     optional Cloudflare Worker: security headers, www redirect
-├── wrangler.jsonc      its configuration
-└── .github/readme/     the pictures on this page (not deployed)
+├── worker/index.js      optional Cloudflare Worker
+├── wrangler.jsonc       its configuration
+└── .github/readme/      the pictures on this page (not published with your site)
 ```
 </details>
 
