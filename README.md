@@ -97,7 +97,7 @@ Measured on a first visit, with HTML, CSS and script gzip-compressed and fonts a
 
 ## Put yours online in three steps
 
-1. **Get your copy.** Click [**Use this template**](https://github.com/zhongqi-jason-lin/academic-website/generate) and choose **Create a new repository**. Keep it public, which GitHub Pages needs on a free account. For the address `https://<you>.github.io`, name it `<you>.github.io`.
+1. **Get your copy.** Click [**Use this template**](https://github.com/zhongqi-jason-lin/academic-website/generate) and create your repository. Keep it public, which GitHub Pages needs on a free account. For the address `https://<you>.github.io`, name it `<you>.github.io`.
 2. **Write your page.** Open `index.html`. Numbered notes from 1 to 6 lead you from top to bottom, and everything to replace says `Jane`, `Example` or `your-`. Change the same words in `404.html`.
 3. **Publish it.** In your copy, open **Settings → Pages** and choose **Deploy from a branch → `main` → `/ (root)`**. It is live about a minute later.
 
