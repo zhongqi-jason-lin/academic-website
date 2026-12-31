@@ -63,7 +63,7 @@ One word at the top of `index.html` colors the links, the rules and the graph pa
       <p>On a small screen the details open in a drawer under the card. The layout follows the window from a 320&nbsp;px phone to a 4K monitor and always stays centered.</p>
       <h3>Light and dark</h3>
       <p>The page follows the reader's system. The switch in the corner changes it with a small eclipse.</p>
-      <img src=".github/readme/theme.webp" width="440" alt="The theme switch: the moon crosses the sun inside the button while the page turns dark, and back">
+      <img src=".github/readme/theme.webp" width="420" alt="The theme switch: the moon crosses the sun inside the button while the page turns dark, and back">
       <h3>Kind to every reader</h3>
       <p>It works by keyboard and with a screen reader, in high contrast, with larger text and on paper. Without JavaScript every detail is still there, and all motion stops for anyone who asks their system for less.</p>
     </td>
