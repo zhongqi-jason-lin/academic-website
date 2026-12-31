@@ -1,6 +1,4 @@
-/* The notebook's look. The colours are the first thing below; the rest is layout, from the page down to the cards. */
-
-/* ---- colours: light-dark(on the light page, on the dark page) ---- */
+/* ---- colors: light-dark(light page, dark page) ---- */
 :root{
   color-scheme:light dark;
   --bg:light-dark(#F9F6EF,#171614);                 /* the paper */
@@ -8,15 +6,15 @@
   --text:light-dark(#1F2533,#EFE8DC);
   --text2:light-dark(#3B4150,#D9D1C3);
   --muted:light-dark(#5A5F6B,#B3AB9D);
-  --accent:light-dark(oklch(.5 .18 252),oklch(.72 .12 205));   /* the ink: links, small capitals, the notebook's lines */
+  --accent:light-dark(oklch(.5 .18 252),oklch(.72 .12 205));   /* the ink */
 }
-/* the other inks: <html data-accent="green"> and so on */
+/* the other inks */
 [data-accent="green"]{--accent:light-dark(oklch(.47 .1 155),oklch(.77 .11 155))}
 [data-accent="plum"]{--accent:light-dark(oklch(.47 .15 335),oklch(.77 .11 335))}
 [data-accent="brick"]{--accent:light-dark(oklch(.5 .15 32),oklch(.76 .11 42))}
 [data-accent="ochre"]{--accent:light-dark(oklch(.49 .085 75),oklch(.79 .1 80))}
 :root{
-  /* what follows from the ink */
+  /* mixed from the ink */
   --accent-soft:color-mix(in srgb,var(--accent) 42%,transparent);
   --accent-faint:color-mix(in srgb,var(--accent) 16%,transparent);
   --accent-wash:color-mix(in srgb,var(--accent) 6%,transparent);
@@ -24,7 +22,7 @@
   --tape:color-mix(in srgb,var(--accent) 14%,transparent);--tape-edge:color-mix(in srgb,var(--accent) 24%,transparent);
   --gridc:light-dark(color-mix(in srgb,var(--accent) 7.5%,transparent),color-mix(in srgb,var(--accent) 7%,transparent));
   --marg:color-mix(in srgb,var(--accent) 32%,transparent);
-  /* card edges, shadows, the snapshot's paper */
+  /* edges and shadows */
   --rule:light-dark(rgba(40,60,100,.15),rgba(160,210,225,.15));
   --rule2:light-dark(rgba(40,60,100,.09),rgba(160,210,225,.09));
   --fold:light-dark(rgba(31,37,51,.07),rgba(0,0,0,.28));
@@ -34,11 +32,11 @@
   --print:light-dark(#FEFCF8,#B3AB9D);
   --tex-mot:light-dark(#9A764047,rgba(0,0,0,.5));
   --tex-ink:light-dark(#5C442466,rgba(243,230,204,.5));
-  /* pen sketches in the margins, and the sun and moon in the theme switch */
+  /* pen sketches, sun and moon */
   --mg-ink:light-dark(#22283A,#EFE8DC);--mg-fill:light-dark(#FBFAF7,#46423E);--mg-rose:light-dark(#E3A3C1,#A8698B);
   --mg-leaf:light-dark(#A9C2A2,#55705A);--mg-petal:light-dark(#EBB9A6,#9A5F54);--mg-gold:light-dark(#EBCB7C,#A98A45);--mg-pot:light-dark(#DDAA86,#7E563F);
   --sk-gold:light-dark(#F0D38E,#8D7033);--sw-wash:light-dark(#F0D38E,#E8CD8A);--co-2:color-mix(in oklab,var(--accent) 62%,light-dark(#DDE3EA,#C9D0D6));
-  /* the books along the page's foot */
+  /* the books */
   --b1:light-dark(#9DB4CC,#4C5F75);--b2:light-dark(#D9BFA0,#7A6349);--b3:light-dark(#A9BEA6,#536650);--b4:light-dark(#D3A6A0,#7B524C);--b5:light-dark(#B7ACC9,#5D5470);--b6:light-dark(#E3D3A6,#7F7044);--b7:light-dark(#B9BDC4,#5A5D63);
   /* the card drawings */
   --sk-ink-soft:light-dark(#5B6070,#B9B2A5);
@@ -63,7 +61,7 @@
 @media (prefers-contrast:more){:root{--rule:light-dark(rgba(40,60,100,.58),rgba(160,210,225,.48));--rule2:light-dark(rgba(40,60,100,.4),rgba(160,210,225,.34));--accent-soft:color-mix(in srgb,var(--accent) 80%,transparent)}}
 @media (forced-colors:active){:root{--sk-ink-soft:CanvasText;}}
 
-/* ---- the paper: cream, graph lines, grain, and the row of books along the foot ---- */
+/* ---- the paper and the books ---- */
 html{background-color:var(--bg)}
 body{margin:0;position:relative;background-color:var(--bg)}
 [data-paper]{position:absolute;inset:0;z-index:0;overflow:hidden;overflow:clip;pointer-events:none;
@@ -77,14 +75,14 @@ body{margin:0;position:relative;background-color:var(--bg)}
 html.nb-grain-wait [data-paper]>div{display:none}
 @media (prefers-reduced-motion:no-preference){html.nb-grain-in [data-paper]>div{animation:nb-fade-in .9s ease both}}
 @keyframes nb-fade-in{from{opacity:0}}
-/* the books: faint, and fainter still behind the footer's words (--ft-x, --ft-w, --ft-u: where those are, from the script) */
+/* the books fade behind the footer's words */
 [data-floor]{--fade:linear-gradient(to top,#000 42px,rgba(0,0,0,.7) 66px,rgba(0,0,0,.5) 93px);position:absolute;left:0;right:0;bottom:0;height:94px;display:block;overflow:hidden;overflow:clip;-webkit-mask-image:var(--fade);mask-image:var(--fade)}
 [data-floor][style*="--ft-w"]{--clear:radial-gradient(calc(var(--ft-w) + 64px) 46px at var(--ft-x) calc(100% - 30px - var(--ft-u,0px)),rgba(0,0,0,.1) 74%,#000);-webkit-mask-image:var(--fade),var(--clear);-webkit-mask-composite:source-in;mask-image:var(--fade),var(--clear);mask-composite:intersect}
 [data-floor] svg{display:block;opacity:.5}
 .b1{fill:var(--b1)}.b2{fill:var(--b2)}.b3{fill:var(--b3)}.b4{fill:var(--b4)}.b5{fill:var(--b5)}.b6{fill:var(--b6)}.b7{fill:var(--b7)}
 .bl{fill:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.26))}.bs{fill:url(#nb-round)}.bf{fill:url(#nb-flat)}
 
-/* ---- pen sketches: the cat under the first heading, the plant under the second, the plane in the right margin ---- */
+/* ---- the cat, the plant and the plane ---- */
 .mi{fill:var(--mg-ink)}.mw{fill:var(--mg-fill);opacity:.6}.mn{fill:var(--mg-rose)}.mb{fill:var(--b1);opacity:.42}.mc{fill:var(--b2);opacity:.46}
 .mg{fill:var(--mg-leaf);opacity:.62}.mp{fill:var(--mg-petal);opacity:.7}.my{fill:var(--mg-gold);opacity:.85}.mt{fill:var(--mg-pot);opacity:.5}
 [data-cat],[data-plant],[data-plane]{display:none;overflow:visible}
@@ -106,7 +104,7 @@ html.nb-grain-wait [data-paper]>div{display:none}
 @media print{[data-floor],[data-cat],[data-plant],[data-plane]{display:none!important}}
 @media (forced-colors:active){[data-floor],[data-cat],[data-plant],[data-plane]{display:none!important}}
 
-/* ---- the page: one column, its cards centred in the window ---- */
+/* ---- the page ---- */
 .nb{box-sizing:border-box;position:relative;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;color:var(--text);font-family:'Newsreader','NR a','NR b','NR c',Georgia,serif}
 .nb main{display:contents}
 .nb>header,.nb>footer,.nb>main>*{position:relative;z-index:1;flex:none}
@@ -731,7 +729,7 @@ html.nb-vt-theme .nb :not([data-themesw],[data-ecl]){view-transition-name:none !
 .nb img[data-slice]{object-fit:cover}
 /* two research cards share the row */
 .nb [data-shelf="research"]:not(:has(> [data-item]:nth-child(3))){--n:2;--face:470px;--cols:2}
-/* papers: a row of two when two or four are left over, the only one in the middle */
+/* papers left over: two share a row, one stands in the middle */
 @container nb-sec (width >= 956px){
   .nb [data-br]{flex:0 0 100%;height:0}
   .nb [data-shelf="papers"]>[data-in="1"]{--page:calc(min(100cqw,956px) - var(--face) - 2px);flex:none;width:var(--face);margin-inline:auto}

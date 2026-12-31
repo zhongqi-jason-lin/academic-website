@@ -1,4 +1,3 @@
-# Edit the Sitemap URL below to your actual deployment domain.
 User-agent: *
 Allow: /
 

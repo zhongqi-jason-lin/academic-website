@@ -1,17 +1,8 @@
 .DS_Store
 .vscode/
 .idea/
-node_modules/
 .claude/
-
-# Design-source archive (kept locally, not deployed)
-project/
-
-# Local env / secrets
-.env
-.env.*
-!.env.example
-
-# Cloudflare local state
+node_modules/
 .wrangler/
+.env*
 .dev.vars
