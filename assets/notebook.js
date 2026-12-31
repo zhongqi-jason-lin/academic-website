@@ -1,5 +1,4 @@
-// The notebook's behaviour: cards that open, fold and light up, the light and dark theme, and the page art that follows the
-// scroll. No library and no build step. Everything it needs to know it reads from index.html.
+// The cards, the theme and the page art. Your words are in index.html.
 (() => {
   const HERE = document.currentScript.src;
   const R = document.querySelector('.nb'), sw = R.querySelector('[data-themesw]');
@@ -66,7 +65,7 @@
   const each = v => Object.fromEntries(Object.keys(SHELVES).map(sh => [sh, v]));
   const cur = each('none');
 
-  // ---- still or moving: reduced motion, printing, and the view transitions that carry a card from folded to open ----
+  // ---- still or moving ----
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const still = () => R.dataset.motion === 'off';
   let held = [];
@@ -83,7 +82,7 @@
     running = t; R.setAttribute('data-vt', ''); const end = () => { if (running === t) { running = null; R.removeAttribute('data-vt'); } }; t.finished.then(end, end);
     return t;
   };
-  // A press that lands while a transition is running is replayed on what is under the pointer once the page can take it.
+  // A press during a transition is played after it.
   let replay = false, px = 0, py = 0, mx = -1, my = -1, fading = () => null;
   document.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, {capture: true, passive: true});
   const onSw = (x, y) => { const r = sw.getBoundingClientRect(); return x >= r.left - 4 && x <= r.right + 4 && y >= r.top - 4 && y <= r.bottom + 4; };
@@ -100,7 +99,7 @@
     if (c && c === control(px, py) && R.contains(c) && !c.closest('[inert]')) { c.focus({preventScroll: true}); c.click(); }
   });
 
-  // ---- the layout: which cards share a row, where the theme switch rests, the slice of its drawing a folded card shows ----
+  // ---- rows, folded cards and the theme switch's place ----
   let sbw = 0;
   const bar = () => { const v = window.visualViewport, d = Math.max(0, Math.min(30, innerWidth - document.documentElement.clientWidth));
     if (d !== sbw && (!v || Math.abs(v.scale - 1) < .01)) document.documentElement.style.setProperty('--sbw', (sbw = d) + 'px'); };
@@ -138,7 +137,7 @@
     sp.append(c);
   };
 
-  // ---- drawing the state: open, folded to a spine, or at rest ----
+  // ---- open, folded or at rest ----
   let unlight = () => {};
   const render = sh => {
     unlight();
@@ -233,7 +232,7 @@
   const opened = each(0); let clock = 0;
   const slug = k => k;
 
-  // ---- every card has a link of its own: #its-data-k ----
+  // ---- every card has its own link: #its-data-k ----
   const LINKS = {};
   Object.entries(SHELVES).forEach(([sh, keys]) => keys.forEach(k => { LINKS[k] = LINKS[slug(k)] = [sh, k]; }));
   const linked = (h = location.hash) => { try { return LINKS[decodeURIComponent(h.slice(1)).toLowerCase()] || null; } catch (e) { return null; } };
@@ -323,7 +322,7 @@
     });
     render(sh);
   });
-  // Escape closes the open card, and the keyboard comes back to it.
+  // Escape closes the open card.
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || e.defaultPrevented) return;
     const a = document.activeElement, s = a && a.closest ? a.closest('[data-shelf]') : null;
@@ -335,7 +334,7 @@
     if (ret) back(was);
   });
 
-  // ---- light and dark: the page fades while an eclipse plays inside the switch ----
+  // ---- light and dark, with an eclipse in the switch ----
   const H = document.documentElement, OS = matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => { const t = R.dataset.theme; return t === 'dark' || (t !== 'light' && OS.matches); };
   const syncSw = () => { const d = isDark(); sw.setAttribute('aria-pressed', String(d)); sw.title = d ? 'Switch to light mode' : 'Switch to dark mode'; };
@@ -691,7 +690,7 @@
   Promise.all(document.getAnimations().filter(a => /^nb-(rise|rule)$/.test(a.animationName || '')).map(a => a.finished.catch(() => {})))
     .then(() => { R.dataset.intro = 'done'; });
 
-  // ---- the paper's grain, painted once on one still layer ----
+  // ---- the paper's grain ----
   const grain = () => {
     const tiles = ['tex-mottle.webp', 'tex-tooth.webp'].map(n => new URL(n, HERE).href).map(src => { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = src; return i.decode ? i.decode().catch(() => {}) : Promise.resolve(); });
     Promise.all(tiles).then(() => {
@@ -708,7 +707,7 @@
   }
   const fx = v => Math.round(v * 100) / 100;
 
-  // ---- a paper's drawing takes its colours and moves while it is touched; the research cards' play all the time ----
+  // ---- a paper's drawing wakes when touched ----
   const TOUCH = (() => {
     const UP = 380, MIX = 650, BACK = 260, STAY = 60;
     const C = [...R.querySelectorAll('[data-item]')].map(li => ({li, face: li.querySelector('[data-faceinner]'), own: !!li.closest('[data-shelf="research"]'), seen: !window.IntersectionObserver, on: false, up: false, A: null, s: 0, copy: null, mix: 0, raf: 0, last: 0}));
@@ -784,7 +783,7 @@
     return {on: li => of(li).on, follow: (li, turn, done) => { Object.assign(of(li), {turn, done}); }};
   })();
 
-  // ---- the page art: a plant and a paper plane that follow the scroll, and a book that slides up now and then ----
+  // ---- the plant, the plane and the books ----
   const PLANT = R.querySelector('[data-plant]'), PLANE = document.querySelector('[data-plane]');
   if ((PLANT || PLANE) && window.ResizeObserver) {
     const SV = 'http://www.w3.org/2000/svg', TAU = 2 * Math.PI;
@@ -926,7 +925,7 @@
     setTimeout(pick, 2600);
   }
 
-  // ---- words that light a part of their drawing: <span data-lk="ring"> and <g data-part="ring"> ----
+  // ---- words that light a part of their drawing ----
   const lkOf = e => e.target.closest && e.target.closest('[data-lk]');
   let lit = null;
   {
@@ -965,7 +964,7 @@
     document.addEventListener('pointerup', e => { if (lit && lit.pin && !lkOf(e) && Math.hypot(e.clientX - dx, e.clientY - dy) < 10) unlight(); });
   }
 
-  // ---- while the window changes its width, everything glides and nothing plays ----
+  // ---- while the window is resized ----
   const SNAP = '[data-item],[data-page],[data-spine],[data-faceinner],[data-chev],[data-corner]';
   let snap = 0, width = innerWidth;
   const relay = () => {
